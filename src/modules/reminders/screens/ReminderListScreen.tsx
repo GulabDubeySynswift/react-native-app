@@ -7,6 +7,8 @@ import {useGetRemindersQuery} from '@api/reminderApi';
 const ReminderListScreen: React.FC = () => {
   const {data, isLoading} = useGetRemindersQuery();
 
+  console.log("ReminderData:", data)
+
   return (
     <ScreenContainer>
       <Heading level={1}>Reminders</Heading>

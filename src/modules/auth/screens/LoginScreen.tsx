@@ -47,11 +47,12 @@ const LoginScreen: React.FC = () => {
         // deviceType: 'android',
       }).unwrap();
 
+      console.log("Login Response Result:", result)
       dispatch(
         setAuthSuccess({
           user: result.user,
-          accessToken: result.accessToken,
-          refreshToken: result.refreshToken,
+          accessToken: result.data.accessToken,
+          refreshToken: result.data.refreshToken,
         }),
       );
     } catch (error: any) {

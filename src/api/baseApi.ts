@@ -8,7 +8,7 @@ const rawBaseQuery = fetchBaseQuery({
   prepareHeaders: (headers, {getState}) => {
     const state = getState() as RootState;
     const token = state.auth.accessToken;
-
+    console.log("AuthToken", state.auth)
     if (token) {
       headers.set('Authorization', `Bearer ${token}`);
     }
@@ -21,9 +21,7 @@ const baseQueryWithLogger: typeof rawBaseQuery = async (args, api, extraOptions)
 
   console.log("=========== API REQUEST ===========");
 
-    console.log("api request: ", args, api);
-    console.log("API_CONFIG.baseURL: ", API_CONFIG.baseURL);
-
+    console.log(API_CONFIG.baseURL, args, api);
 
   // if (typeof args === "string") {
   //   console.log("URL:", args);
